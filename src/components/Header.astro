@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../assets/img/logo.jpg';
+import { SITE, NAVEGACAO, PRODUTOS } from '../config.mjs';
+import { url, ativo } from '../lib/site.mjs';
+
+const { pathname } = Astro.url;
+const produtoAtivo = PRODUTOS.some((p) => ativo(`/${p.slug}/`, pathname));
+---
+
+<header class="topo">
+  <div class="topo-barra">
+    <div class="container topo-barra-h">
+      <div class="topo-contatos">
+        <a href={SITE.telefone.link}><Icon nome="telefone" tamanho={14} />{SITE.telefone.texto}</a>
+        <a href={`mailto:${SITE.email}`}><Icon nome="email" tamanho={14} />{SITE.email}</a>
+      </div>
+      <a href={SITE.linkedin} class="topo-social" target="_blank" rel="noopener" aria-label="H Química no LinkedIn">
+        <Icon nome="linkedin" tamanho={15} />
+      </a>
+    </div>
+  </div>
+
+  <div class="topo-principal">
+    <div class="container topo-principal-h">
+      <a href={url('/')} class="topo-logo" aria-label="H Química – página inicial">
+        <Image src={logo} alt="H Química" width={180} densities={[1, 2]} loading="eager" />
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <Icon nome="menu" class="menu-abrir" />
+        <Icon nome="fechar" class="menu-fechar" />
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="menu-principal" class="menu" aria-label="Principal">
+        <ul>
+          {
+            NAVEGACAO.map((item) => {
+              const atual = ativo(item.href, pathname) || (item.produtos && produtoAtivo);
+              return (
+                <li class:list={[{ 'tem-sub': item.produtos }]}>
+                  <a href={url(item.href)} class:list={[{ atual }]} aria-current={atual ? 'page' : undefined}>
+                    {item.titulo}
+                  </a>
+                  {item.produtos && (
+                    <>
+                      <button class="sub-botao" type="button" aria-expanded="false" aria-label="Ver produtos">
+                        <Icon nome="baixo" tamanho={16} />
+                      </button>
+                      <ul class="submenu">
+                        {PRODUTOS.map((p) => (
+                          <li>
+                            <a href={url(`/${p.slug}/`)} class:list={[{ atual: ativo(`/${p.slug}/`, pathname) }]}>
+                              {p.nome}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.topo');
+  const botao = document.querySelector('.menu-botao');
+
+  botao?.addEventListener('click', () => {
+    const aberto = header.classList.toggle('menu-aberto');
+    botao.setAttribute('aria-expanded', String(aberto));
+    document.body.classList.toggle('sem-rolagem', aberto);
+  });
+
+  // Products submenu: hover on desktop, tap on the arrow in the mobile menu
+  for (const sub of document.querySelectorAll('.sub-botao')) {
+    sub.addEventListener('click', () => {
+      const li = sub.closest('li');
+      const aberto = li.classList.toggle('sub-aberto');
+      sub.setAttribute('aria-expanded', String(aberto));
+    });
+  }
+
+  const marcarRolagem = () => header.classList.toggle('rolado', window.scrollY > 40);
+  marcarRolagem();
+  window.addEventListener('scroll', marcarRolagem, { passive: true });
+</script>

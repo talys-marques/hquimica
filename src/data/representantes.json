@@ -1,0 +1,700 @@
+[
+  {
+    "uf": "AC",
+    "nome": "Acre",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "AL",
+    "nome": "Alagoas",
+    "contatos": [
+      {
+        "nome": "Everton da Silva",
+        "telefones": [
+          "(81) 9 9750 2801"
+        ],
+        "emails": [
+          "everton.silva@herval.com.br"
+        ],
+        "area": "Todo estado de Alagoas."
+      }
+    ]
+  },
+  {
+    "uf": "AP",
+    "nome": "Amapá",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "AM",
+    "nome": "Amazonas",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "BA",
+    "nome": "Bahia",
+    "contatos": [
+      {
+        "nome": "Valclebson Daiton Silva de Souza",
+        "telefones": [
+          "(81) 9 8107 6909"
+        ],
+        "emails": [
+          "valclebson.souza@herval.com.br"
+        ],
+        "area": "Bahia (Vale do São Francisco)."
+      },
+      {
+        "nome": "Pedro Ferreira de Oliveira Neto",
+        "telefones": [
+          "(81) 9 8172 4587"
+        ],
+        "emails": [
+          "pedro.nneto@herval.com.br"
+        ],
+        "area": "Bahia (Extremo Oeste Baiano, Região Metropolitana, Centro Norte Baiano, Centro Sul Baiano e Sul Baiano)."
+      },
+      {
+        "nome": "Comercial H Quimica",
+        "demaisRegioes": true,
+        "telefones": [
+          "(81) 9 8171 2351",
+          "(81) 4042 9750"
+        ],
+        "emails": [
+          "jair.pies@hquimica.ind.br",
+          "larissa.franca@herval.com.br"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "CE",
+    "nome": "Ceará",
+    "contatos": [
+      {
+        "nome": "Valclebson Daiton Silva de Souza",
+        "telefones": [
+          "(81) 9 8107 6909"
+        ],
+        "emails": [
+          "valclebson.souza@herval.com.br"
+        ],
+        "area": "Ceará (Cariri)."
+      },
+      {
+        "nome": "Juliano Cabral",
+        "telefones": [
+          "(81) 9 8242 4140"
+        ],
+        "emails": [
+          "juliano.cabral@hquimica.com"
+        ],
+        "area": "Ceará (Centro Sul, Sertão Central, Sertão dos Inhamuns, Vale do Jaguaribe nas cidades de Jaguaribe, Pereiro, Erere, Iracema, Potiretama, Jaguaritema, Jaguaribara e Alto Santo)."
+      },
+      {
+        "nome": "Luiz Flavio de Azevedo Junior",
+        "telefones": [
+          "(81) 9 8210 4307"
+        ],
+        "emails": [
+          "luiz.junior@hquimica.com"
+        ],
+        "area": "Ceará (nas regiões de Grande Fortaleza, Litoral Leste, Litoral Norte, Litoral Oeste, Vala do Curu, Maciço de Baturité, Sertão do Canindé, Sertão dos Cratéus, Sertão de Sobral, Serra da Ibiapaba e cidades do Vale de Jaguaribe: Palhano, Russas, Morada Nova, Limoeiro do Norte, Quixeré, São João do Jaguaribe e Tabuleiro do Norte)."
+      }
+    ]
+  },
+  {
+    "uf": "DF",
+    "nome": "Distrito Federal",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "ES",
+    "nome": "Espírito Santo",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "GO",
+    "nome": "Goiás",
+    "contatos": [
+      {
+        "nome": "Leonardo Martins",
+        "cnpj": "51.712.023/0001-60",
+        "telefones": [
+          "(16) 9 9146 5939"
+        ],
+        "emails": [
+          "herval.representacao@gmail.com"
+        ],
+        "area": "Goiânia."
+      },
+      {
+        "nome": "Comercial H Quimica",
+        "demaisRegioes": true,
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "MA",
+    "nome": "Maranhão",
+    "contatos": [
+      {
+        "nome": "Valclebson Daiton Silva de Souza",
+        "telefones": [
+          "(81) 9 8107 6909"
+        ],
+        "emails": [
+          "valclebson.souza@herval.com.br"
+        ],
+        "area": "Todo estado do Maranhão."
+      }
+    ]
+  },
+  {
+    "uf": "MT",
+    "nome": "Mato Grosso",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "MS",
+    "nome": "Mato Grosso do Sul",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "MG",
+    "nome": "Minas Gerais",
+    "contatos": [
+      {
+        "nome": "Gleisson (VIA COMPONENTES E REPRESENTAÇÕES LTDA)",
+        "cnpj": "28.833.042/0001-22",
+        "telefones": [
+          "(37) 9 9144 0880"
+        ],
+        "emails": [
+          "gleisson@lvcomponentes.com.br"
+        ],
+        "area": "Nova Serrana, Perdigão, Contagem, Belo Horizonte, Bom Despacho, Divinópolis, Araújo, São Gonçalo do Pará e Pará de Minas."
+      },
+      {
+        "nome": "Walter Henrique Sature (WHS Com. Rep. LTDA)",
+        "cnpj": "00.338.034/0001-90",
+        "telefones": [
+          "(16) 3017 9019",
+          "(16) 9 8111 4342"
+        ],
+        "emails": [
+          "whss@netsite.com.br"
+        ],
+        "area": "Uberaba, Uberlândia, Araxá, Pato de Minas, Patrocínio, Santa Rita, São Joaquim da Barra."
+      },
+      {
+        "nome": "Leonardo Martins",
+        "cnpj": "51.712.023/0001-60",
+        "telefones": [
+          "(16) 9 9146 5939"
+        ],
+        "emails": [
+          "herval.representacao@gmail.com"
+        ],
+        "area": "São Sebastião do Paraíso."
+      },
+      {
+        "nome": "Comercial H Quimica",
+        "demaisRegioes": true,
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "PA",
+    "nome": "Pará",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "PB",
+    "nome": "Paraíba",
+    "contatos": [
+      {
+        "nome": "Juliano Cabral",
+        "telefones": [
+          "(81) 9 8242 4140"
+        ],
+        "emails": [
+          "juliano.cabral@hquimica.com"
+        ],
+        "area": "Todo o estado da Paraíba."
+      }
+    ]
+  },
+  {
+    "uf": "PR",
+    "nome": "Paraná",
+    "contatos": [
+      {
+        "nome": "Dinarte Francisco S. Nunes (Difrasul Comércio e Repr. LTDA)",
+        "cnpj": "08.111.217/0001-80",
+        "telefones": [
+          "(41) 9 9127 6887"
+        ],
+        "emails": [
+          "difrasul@gmail.com"
+        ],
+        "area": "Região metropolitana do Paraná – Curitiba, Quatro Barras, Campo Largo, Pien, Lapa, Morretes,"
+      },
+      {
+        "nome": "Comercial H Quimica",
+        "demaisRegioes": true,
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "PE",
+    "nome": "Pernambuco",
+    "contatos": [
+      {
+        "nome": "Valclebson Daiton Silva de Souza",
+        "telefones": [
+          "(81) 9 8107 6909"
+        ],
+        "emails": [
+          "valclebson.souza@herval.com.br"
+        ],
+        "area": "Pernambuco (Agreste, Sertão e Vale do São Francisco)."
+      },
+      {
+        "nome": "Everton da Silva",
+        "telefones": [
+          "(81) 9 9750 2801"
+        ],
+        "emails": [
+          "everton.silva@herval.com.br"
+        ],
+        "area": "Recife (Toda região metropolitana – 14 Municípios), Mesorregião da Zona da Mata (43 Municípios)."
+      }
+    ]
+  },
+  {
+    "uf": "PI",
+    "nome": "Piauí",
+    "contatos": [
+      {
+        "nome": "Valclebson Daiton Silva de Souza",
+        "telefones": [
+          "(81) 9 8107 6909"
+        ],
+        "emails": [
+          "valclebson.souza@herval.com.br"
+        ],
+        "area": "Todo estado do Piauí."
+      }
+    ]
+  },
+  {
+    "uf": "RJ",
+    "nome": "Rio de Janeiro",
+    "contatos": [
+      {
+        "nome": "Leonardo Martins",
+        "cnpj": "51.712.023/0001-60",
+        "telefones": [
+          "(16) 9 9146 5939"
+        ],
+        "emails": [
+          "herval.representacao@gmail.com"
+        ],
+        "area": "Nova Friburgo, na linha de espumas para bojo."
+      },
+      {
+        "nome": "Comercial H Quimica",
+        "demaisRegioes": true,
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "RN",
+    "nome": "Rio Grande do Norte",
+    "contatos": [
+      {
+        "nome": "Juliano Cabral",
+        "telefones": [
+          "(81) 9 8242 4140"
+        ],
+        "emails": [
+          "juliano.cabral@hquimica.com"
+        ],
+        "area": "Todo o estado do Rio Grande do Norte."
+      }
+    ]
+  },
+  {
+    "uf": "RS",
+    "nome": "Rio Grande do Sul",
+    "contatos": [
+      {
+        "nome": "Gilson Kucner",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9695 3784"
+        ],
+        "emails": [
+          "gilson.kucner@hquimica.com"
+        ],
+        "area": "de Veranópolis, Paraí, Nova Prata, Nova Araçá, Casca, Marau e Lagoa Vermelha, Lindolfo Color, Porto alegre, Cachoeirinha, Eldorado do Sul, Gravataí, Guaíba, Viamão, Arroio dos Ratos, Alvorada, Glorinha, Esteio e Sapucaia."
+      },
+      {
+        "nome": "Mabel Menzel",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9403 3852"
+        ],
+        "emails": [
+          "mabel.menzel@hquimica.com"
+        ],
+        "area": "Campo Bom, Dois Irmãos, Santo Antônio da Patrulha, Parobé, Santa Maria do Herval, Morro Reuter, Rio Grande e Pelotas e linha de injetados em várias cidades."
+      },
+      {
+        "nome": "Leonardo Schulz",
+        "telefones": [
+          "(51) 9 9503 6255"
+        ],
+        "emails": [
+          "leonado.schulz@hquimica.com"
+        ],
+        "area": "Lajeado, Taquari, Teutônia, Venâncio Aires, Cachoeira do Sul, Santa Clara, Salvador do Sul, Estrela, Santa Cruz do Sul, Guaporé, Montenegro, Roca Sales, Candelária, Muçum, Restinga Seca, Relvado, Bom Retiro do Sul, Santa Maria, Encantado."
+      },
+      {
+        "nome": "Fábio Pies",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9914 4894"
+        ],
+        "emails": [
+          "fabio.pies@hquimica.com"
+        ],
+        "area": "Novo Hamburgo e São Leopoldo, Capela de Santana, Ivoti, Estância Velha, Portão, São Jose do Hortêncio e Presidente Lucena."
+      },
+      {
+        "nome": "Diego Monteiro (Espumasul Rep. LTDA)",
+        "cnpj": "93.953.867/0001-42",
+        "telefones": [
+          "(51) 3032 1974",
+          "(51) 9 9953 6159"
+        ],
+        "emails": [
+          "espumasul@gmail.com"
+        ],
+        "area": "Antônio Prado, Bento Gonçalves, Bom Princípio, Canguçu, Canoas, Capão da Canoa, Carlos Barbosa, Caxias do Sul, Farroupilha, Flores da Cunha, Garibaldi, Nova Roma do Sul, Santa Rita, Osório, São Marcos, Torres, Três Cachoeiras (linha moveleira)."
+      },
+      {
+        "nome": "Ezaldir Kopczynski (Moni Com. Rep. LTDA)",
+        "cnpj": "93.871.739/0001-50",
+        "telefones": [
+          "(51) 3559 4863",
+          "(51) 9 9987 2279"
+        ],
+        "emails": [
+          "ezaldir@terra.com.br"
+        ],
+        "area": "Sapiranga, Igrejinha, Bento Gonçalves, Feliz, Caxias do Sul, Três Coroas, Farroupilha, Garibaldi, Araricá, Alto Feliz, São Sebastião do Cai, Bom Princípio, Carlos Barbosa."
+      },
+      {
+        "nome": "Vinicius e Greice (M G Lauxen Representações LTDA)",
+        "cnpj": "25.003.053/0001-97",
+        "telefones": [
+          "(51) 9 9823 1226",
+          "(51) 9 9899 8220"
+        ],
+        "emails": [
+          "vinicius.lauxen@hotmail.com"
+        ],
+        "area": "Canela, Gramado, Nova Petrópolis, Picada Café, Nova Hartz, Taquara, Rolante, Riozinho."
+      },
+      {
+        "nome": "Paulo Franke (Paulo Franke Rep. LTDA)",
+        "cnpj": "90.042.003/0001-80",
+        "telefones": [
+          "(55) 3537 1740",
+          "(55) 9 8135 6880"
+        ],
+        "emails": [
+          "frankecomercial@gmail.com"
+        ],
+        "area": "Alto Uruguai, Missões e Sul, Passo Fundo, Erechim, Sarandi, Carazinho, Santa Rosa, Horizontina, Palmeira das Missões e Frederico."
+      }
+    ]
+  },
+  {
+    "uf": "RO",
+    "nome": "Rondônia",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "RR",
+    "nome": "Roraima",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "SC",
+    "nome": "Santa Catarina",
+    "contatos": [
+      {
+        "nome": "Dinarte Francisco S. Nunes (Difrasul Comércio e Repr. LTDA)",
+        "cnpj": "08.111.217/0001-80",
+        "telefones": [
+          "(41) 9 9127 6887"
+        ],
+        "emails": [
+          "difrasul@gmail.com"
+        ],
+        "area": "Norte de Santa Catarina – Massaranduba, Jaraguá do Sul, Pomerode, Guaramirim, Garuva."
+      },
+      {
+        "nome": "Paulo Franke (Paulo Franke Rep. LTDA)",
+        "cnpj": "90.042.003/0001-80",
+        "telefones": [
+          "(55) 3537 1740",
+          "(55) 9 9902 8866"
+        ],
+        "emails": [
+          "pfranke@terra.com.br"
+        ],
+        "area": "Sul de SC – Chapecó, Concórdia, Caçador, Sombrio, Braço do Norte, Florianópolis, Camboriú, São José, Santo Amaro da Imperatriz, Ilhota, Brusque e Blumenau."
+      }
+    ]
+  },
+  {
+    "uf": "SP",
+    "nome": "São Paulo",
+    "contatos": [
+      {
+        "nome": "Gilson Paiola (Gilson Paiola Representações)",
+        "cnpj": "12.274.885/0001-04",
+        "telefones": [
+          "(11) 9 8380 4570 (Tim)",
+          "(11) 9 7997 8380 (Vivo)"
+        ],
+        "emails": [
+          "gilson.hquimica@gmail.com"
+        ],
+        "area": "Grande São Paulo - Cerqueira Cezar, Santo André, Guarulhos, Osasco, São Roque, Piracaia, Ferraz"
+      },
+      {
+        "nome": "Roberto Comparoni (R C Representações S/C LTDA)",
+        "cnpj": "02.489.434/0001-22",
+        "telefones": [
+          "(18) 3641 1203",
+          "(18) 9 9783 5425",
+          "(18) 9 9103 9626"
+        ],
+        "emails": [
+          "rccomparoni@terra.com.br"
+        ],
+        "area": "Birigui, Araçatuba, Lins, Ilha Solteira, Presidente Prudente, Gastão Vidigal, Penápolis,"
+      },
+      {
+        "nome": "Neto (Zanetti & Canela)",
+        "cnpj": "32.742.937/0001-29",
+        "telefones": [
+          "(14) 9 8125 9778"
+        ],
+        "emails": [
+          "irineuzanetti@gmail.com"
+        ],
+        "area": "Jau, Bauru, Rio Claro, Borborema, Marilia, Mineiros do Tiete, Brotas. São Carlos, Santa Maria da"
+      },
+      {
+        "nome": "Walter Henrique Sature (WHS Com Rep LTDA)",
+        "cnpj": "00.338.034/0001-90",
+        "telefones": [
+          "(16) 3025 0593",
+          "(16) 9 8111 4342"
+        ],
+        "emails": [
+          "whss@netsite.com.br"
+        ],
+        "area": "Franca, Ribeirão Preto."
+      },
+      {
+        "nome": "Comercial H Quimica",
+        "demaisRegioes": true,
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  },
+  {
+    "uf": "SE",
+    "nome": "Sergipe",
+    "contatos": [
+      {
+        "nome": "Everton da Silva",
+        "telefones": [
+          "(81) 9 9750 2801"
+        ],
+        "emails": [
+          "everton.silva@herval.com.br"
+        ],
+        "area": "Todo estado de Sergipe."
+      }
+    ]
+  },
+  {
+    "uf": "TO",
+    "nome": "Tocantins",
+    "contatos": [
+      {
+        "nome": "Comercial H Quimica",
+        "telefones": [
+          "(51) 3564 8350",
+          "(51) 9 9648 6972"
+        ],
+        "emails": [
+          "comquimica@hquimica.com"
+        ]
+      }
+    ]
+  }
+]

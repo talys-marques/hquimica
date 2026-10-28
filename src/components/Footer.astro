@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { SITE, UNIDADES, NAVEGACAO, PRODUTOS } from '../config.mjs';
+import { url } from '../lib/site.mjs';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container rodape-h">
+    <div class="rodape-col">
+      <h2 class="rodape-titulo">Institucional</h2>
+      <ul class="rodape-links">
+        {NAVEGACAO.map((item) => <li><a href={url(item.href)}>{item.titulo}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="rodape-col">
+      <h2 class="rodape-titulo">Produtos</h2>
+      <ul class="rodape-links">
+        {PRODUTOS.map((p) => <li><a href={url(`/${p.slug}/`)}>{p.nome}</a></li>)}
+      </ul>
+      <h2 class="rodape-titulo rodape-titulo-redes">Siga nas redes</h2>
+      <a href={SITE.linkedin} class="rodape-social" target="_blank" rel="noopener">
+        <Icon nome="linkedin" tamanho={16} /> LinkedIn
+      </a>
+    </div>
+
+    {
+      UNIDADES.map((u) => (
+        <div class="rodape-col">
+          <h2 class="rodape-titulo">{u.nome}</h2>
+          <ul class="rodape-contato">
+            <li>
+              <Icon nome="local" tamanho={18} />
+              <span>{u.endereco.map((linha) => <>{linha}<br /></>)}</span>
+            </li>
+            <li>
+              <Icon nome="telefone" tamanho={18} />
+              <a href={u.telefone.link}>{u.telefone.texto}</a>
+            </li>
+            <li>
+              <Icon nome="email" tamanho={18} />
+              <a href={`mailto:${u.email}`}>{u.email}</a>
+            </li>
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="rodape-base">
+    <div class="container">© {ano} H Química – Uma empresa do Grupo Herval</div>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+---
+// Old WordPress category address; the blog has a single category, so it points to the blog page
+import { url } from '../../lib/site.mjs';
+
+const destino = url('/blog/');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecionando…</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(destino, Astro.site)} />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+  </head>
+  <body>
+    <a href={destino}>Ver as notícias</a>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+import Chamada from '../components/Chamada.astro';
+import Icon from '../components/Icon.astro';
+import { PRODUTOS } from '../config.mjs';
+import { url } from '../lib/site.mjs';
+import { imagem } from '../lib/imagens.mjs';
+---
+
+<Base titulo="Produtos" descricao="Espumas de poliuretano, injetados de poliuretano, laminados de látex e dublagens para os segmentos automotivo, moda, naval, aeronáutico, calçadista, moveleiro, brindes e peças técnicas.">
+  <CabecalhoPagina titulo="Produtos" texto="Produtos de qualidade para atender seus projetos!" />
+
+  <section class="secao">
+    <div class="container">
+      <p class="mote">
+        Do automotivo à moda.<br />
+        Do naval ao aeronáutico.<br />
+        Do calçadista ao moveleiro.<br />
+        De brindes a peças técnicas.
+      </p>
+      <div class="grade grade-4">
+        {
+          PRODUTOS.map((p) => (
+            <a href={url(`/${p.slug}/`)} class="cartao-produto">
+              <div class="cartao-produto-foto">
+                <Image src={imagem(p.imagem)} alt="" widths={[400, 800]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 270px" />
+              </div>
+              <div class="cartao-produto-corpo">
+                <h2 class="h3">{p.nome}</h2>
+                <p>{p.resumo}</p>
+                <span class="cartao-link">Saiba mais <Icon nome="seta" tamanho={16} /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Chamada />
+</Base>
+
+<style>
+  .mote {
+    margin: 0 auto 48px;
+    color: var(--grafite);
+    font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .h3 {
+    font-size: 1.1rem;
+  }
+</style>

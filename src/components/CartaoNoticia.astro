@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { url, dataPorExtenso } from '../lib/site.mjs';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<a href={url(`/institucional/${post.id}/`)} class="cartao-noticia">
+  <div class="cartao-noticia-meta">
+    <span class="etiqueta">{post.data.categoria}</span>
+    <time datetime={post.data.data.toISOString().slice(0, 10)}>{dataPorExtenso(post.data.data)}</time>
+  </div>
+  <h3>{post.data.titulo}</h3>
+  <p>{post.data.resumo}</p>
+  <span class="cartao-link">Ler notícia <Icon nome="seta" tamanho={16} /></span>
+</a>

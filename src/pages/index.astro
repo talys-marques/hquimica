@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Slider from '../components/Slider.astro';
+import Icon from '../components/Icon.astro';
+import CartaoNoticia from '../components/CartaoNoticia.astro';
+import { SEGMENTOS, PRODUTOS } from '../config.mjs';
+import { url } from '../lib/site.mjs';
+import { imagem } from '../lib/imagens.mjs';
+import { noticias } from '../lib/blog.mjs';
+
+const posts = (await noticias()).slice(0, 3);
+---
+
+<Base>
+  <Slider />
+
+  <section class="secao secao-cinza">
+    <div class="container duas-colunas">
+      <div>
+        <span class="sobretitulo">Sobre a H Química</span>
+        <h2>Um pouco da nossa história</h2>
+        <p class="destaque">
+          Somos estrutura, tecnologia, inovação e sustentabilidade. Há mais de 40 anos desenvolvendo produtos e
+          realizando projetos.
+        </p>
+        <a href={url('/sobre/')} class="botao">Veja mais <Icon nome="seta" tamanho={18} /></a>
+      </div>
+      <Image src={imagem('fabrica-interna')} alt="Linha de produção de espumas da H Química" widths={[560, 1120]} sizes="(max-width: 860px) 100vw, 560px" class="foto" />
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="titulo-linha"><h2>Nossos produtos</h2></div>
+      <div class="grade grade-4">
+        {
+          PRODUTOS.map((p) => (
+            <a href={url(`/${p.slug}/`)} class="cartao-produto">
+              <div class="cartao-produto-foto">
+                <Image src={imagem(p.imagem)} alt="" widths={[400, 800]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 270px" />
+              </div>
+              <div class="cartao-produto-corpo">
+                <h3>{p.nome}</h3>
+                <p>{p.resumo}</p>
+                <span class="cartao-link">Saiba mais <Icon nome="seta" tamanho={16} /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="secao segmentos">
+    <div class="container">
+      <div class="titulo-linha"><h2>Segmentos onde atuamos</h2></div>
+      <ul class="segmentos-lista">
+        {SEGMENTOS.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao secao-cinza">
+    <div class="container duas-colunas">
+      <Image src={imagem('equipe-comercial')} alt="Equipe comercial da H Química" widths={[560, 1024]} sizes="(max-width: 860px) 100vw, 560px" class="foto" />
+      <div>
+        <span class="sobretitulo">Atendimento</span>
+        <h2>Fale com a nossa equipe comercial</h2>
+        <p>
+          Se sua empresa deseja conhecer os nossos produtos, teremos o prazer em lhe atender com rapidez. Acesse aqui a
+          nossa área de representantes e confira os dados de contato dos representantes da sua região.
+        </p>
+        <a href={url('/representantes/')} class="botao">Veja mais <Icon nome="seta" tamanho={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="titulo-linha"><h2>Notícias</h2></div>
+      <div class="grade grade-3">
+        {posts.map((post) => <CartaoNoticia post={post} />)}
+      </div>
+      <div class="centro">
+        <a href={url('/blog/')} class="botao botao-contorno">Veja mais</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .destaque {
+    margin-bottom: 28px;
+    font-size: 1.12rem;
+  }
+
+  .segmentos {
+    padding-top: 0;
+  }
+
+  .segmentos-lista {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .segmentos-lista li {
+    display: grid;
+    place-items: center;
+    min-height: 64px;
+    padding: 12px;
+    border-radius: var(--raio);
+    background: var(--vermelho);
+    color: var(--branco);
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .segmentos-lista li:hover {
+    background: var(--vermelho-escuro);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 860px) {
+    .segmentos-lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .centro {
+    margin-top: 40px;
+    text-align: center;
+  }
+</style>

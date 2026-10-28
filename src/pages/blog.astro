@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+import CartaoNoticia from '../components/CartaoNoticia.astro';
+import { noticias } from '../lib/blog.mjs';
+
+const posts = await noticias();
+---
+
+<Base titulo="Blog" descricao="Notícias e ações institucionais da H Química e do Grupo Herval.">
+  <CabecalhoPagina titulo="Notícias" texto="Ações institucionais e novidades da H Química e do Grupo Herval." />
+
+  <section class="secao">
+    <div class="container">
+      <div class="grade grade-3">
+        {posts.map((post) => <CartaoNoticia post={post} />)}
+      </div>
+    </div>
+  </section>
+</Base>

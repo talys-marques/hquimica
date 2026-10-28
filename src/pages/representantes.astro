@@ -1,0 +1,477 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+import Icon from '../components/Icon.astro';
+import ESTADOS from '../data/representantes.json';
+// State outlines from MapSVG via svg-maps (CC BY 4.0, credited under the map)
+import BRASIL from '@svg-maps/brazil';
+
+const porUf = Object.fromEntries(ESTADOS.map((e) => [e.uf, e]));
+
+const temRepresentante = (estado) => estado.contatos.some((c) => !/^comercial h qu[ií]mica$/i.test(c.nome));
+const separarEmpresa = (nome) => {
+  const m = nome.match(/^(.*?)\s*\((.+)\)$/);
+  return m ? { nome: m[1], empresa: m[2] } : { nome };
+};
+const telLink = (t) => 'tel:+55' + t.replace(/\D/g, '');
+---
+
+<Base titulo="Representantes" descricao="Encontre o representante comercial da H Química na sua região: telefones, e-mails e área de atuação por estado.">
+  <CabecalhoPagina
+    titulo="Representantes"
+    texto="Selecione o seu estado para ver os representantes comerciais da região e a área de atuação de cada um."
+  />
+
+  <section class="secao">
+    <div class="container representantes">
+      <div class="mapa-coluna">
+        <label class="mapa-select">
+          <span>Estado</span>
+          <select id="estado-select">
+            <option value="">Selecione o estado</option>
+            {ESTADOS.map((e) => <option value={e.uf}>{e.nome}</option>)}
+          </select>
+        </label>
+
+        <svg class="mapa" viewBox={BRASIL.viewBox} role="group" aria-label="Mapa do Brasil por estado">
+          {
+            BRASIL.locations.map((l) => {
+              const e = porUf[l.id.toUpperCase()];
+              return (
+                <path
+                  d={l.path}
+                  class:list={['mapa-uf', { 'com-rep': temRepresentante(e) }]}
+                  data-uf={e.uf}
+                  role="button"
+                  tabindex="0"
+                  aria-label={e.nome}
+                  aria-pressed="false"
+                >
+                  <title>{e.nome}</title>
+                </path>
+              );
+            })
+          }
+          <g class="mapa-siglas" aria-hidden="true"></g>
+        </svg>
+        <p class="mapa-credito">
+          Mapa: <a href="https://mapsvg.com/maps/brazil" target="_blank" rel="noopener">MapSVG</a>,
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>
+        </p>
+        <ul class="legenda">
+          <li><span class="amostra com-rep"></span> Representantes na região</li>
+          <li><span class="amostra"></span> Atendimento pela equipe comercial</li>
+        </ul>
+      </div>
+
+      <div class="painel" aria-live="polite">
+        <div class="painel-vazio" data-painel="">
+          <Icon nome="local" tamanho={40} />
+          <h2>Escolha um estado</h2>
+          <p>Clique em um estado no mapa ou selecione na lista para ver os contatos.</p>
+        </div>
+
+        {
+          ESTADOS.map((e) => (
+            <div class="painel-estado" data-painel={e.uf} id={`uf-${e.uf.toLowerCase()}`}>
+              <h2>
+                <span class="painel-uf">{e.uf}</span> {e.nome}
+              </h2>
+              <ul class="contatos">
+                {e.contatos.map((c) => {
+                  const { nome, empresa } = separarEmpresa(c.nome);
+                  return (
+                    <li class:list={['contato', { geral: c.demaisRegioes }]}>
+                      {c.demaisRegioes && <span class="etiqueta">Demais regiões do estado</span>}
+                      <h3>{nome}</h3>
+                      {empresa && <p class="empresa">{empresa}</p>}
+                      {c.area && <p class="area">{c.area.replace(/^área de atuação:\s*/i, '')}</p>}
+                      <ul class="canais">
+                        {c.telefones?.map((t) => (
+                          <li>
+                            <Icon nome="telefone" tamanho={16} />
+                            <a href={telLink(t)}>{t}</a>
+                          </li>
+                        ))}
+                        {c.emails?.map((m) => (
+                          <li>
+                            <Icon nome="email" tamanho={16} />
+                            <a href={`mailto:${m}`}>{m}</a>
+                          </li>
+                        ))}
+                        {c.cnpj && (
+                          <li class="cnpj">
+                            <Icon nome="documento" tamanho={16} />
+                            CNPJ {c.cnpj}
+                          </li>
+                        )}
+                      </ul>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<noscript>
+  <style>
+    .painel-vazio, .mapa-coluna { display: none !important; }
+    .painel-estado { display: block !important; margin-bottom: 40px; }
+    .representantes { grid-template-columns: 1fr !important; }
+  </style>
+</noscript>
+
+<style>
+  .representantes {
+    display: grid;
+    grid-template-columns: minmax(300px, 440px) 1fr;
+    align-items: start;
+    gap: clamp(32px, 5vw, 64px);
+  }
+
+  @media (max-width: 860px) {
+    .representantes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mapa-coluna {
+    position: sticky;
+    top: calc(var(--topo-altura) + 24px);
+  }
+
+  @media (max-width: 860px) {
+    .mapa-coluna {
+      position: static;
+    }
+  }
+
+  .mapa-select {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 24px;
+    color: var(--grafite);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .mapa-select select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--branco);
+    color: var(--texto);
+    font: inherit;
+    font-weight: 400;
+    font-size: 16px;
+  }
+
+  .mapa {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .mapa-uf {
+    fill: #e3e3e3;
+    stroke: var(--branco);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    cursor: pointer;
+    outline: none;
+    transition: fill 0.15s;
+  }
+
+  .mapa-uf.com-rep {
+    fill: #f3c3ca;
+  }
+
+  .mapa-uf:hover,
+  .mapa-uf:focus-visible {
+    fill: #e58a97;
+  }
+
+  .mapa-uf:focus-visible {
+    stroke: var(--grafite);
+    stroke-width: 2;
+  }
+
+  .mapa-uf[aria-pressed='true'] {
+    fill: var(--vermelho);
+  }
+
+  .mapa-siglas {
+    pointer-events: none;
+    font: 700 15px var(--fonte);
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--grafite);
+  }
+
+  .mapa-siglas .ativa {
+    fill: var(--branco);
+  }
+
+  .mapa-siglas line {
+    stroke: var(--suave);
+    stroke-width: 1;
+  }
+
+  .mapa-credito {
+    margin: 8px 0 0;
+    color: var(--suave);
+    font-size: 11px;
+  }
+
+  .mapa-credito a {
+    color: inherit;
+  }
+
+  .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--suave);
+    font-size: 13px;
+  }
+
+  .legenda li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .amostra {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #e3e3e3;
+  }
+
+  .amostra.com-rep {
+    background: #f3c3ca;
+  }
+
+  .painel-estado {
+    display: none;
+  }
+
+  .painel-estado.visivel {
+    display: block;
+    animation: aparecer 0.25s ease-out;
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .painel-vazio {
+    display: grid;
+    justify-items: center;
+    padding: 64px 24px;
+    border: 2px dashed var(--borda);
+    border-radius: var(--raio);
+    color: var(--suave);
+    text-align: center;
+  }
+
+  .painel-vazio[hidden] {
+    display: none;
+  }
+
+  .painel-vazio .icone {
+    margin-bottom: 12px;
+    color: var(--vermelho);
+  }
+
+  .painel-vazio h2 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+
+  .painel-vazio p {
+    margin: 0;
+  }
+
+  .painel-estado h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .painel-uf {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-size: 1.1rem;
+  }
+
+  .contatos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contato {
+    padding: 22px 24px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--vermelho);
+    border-radius: var(--raio);
+    background: var(--branco);
+  }
+
+  .contato.geral {
+    border-left-color: var(--grafite);
+    background: var(--cinza-claro);
+  }
+
+  .contato .etiqueta {
+    margin-bottom: 10px;
+    background: var(--grafite);
+    color: var(--branco);
+  }
+
+  .contato h3 {
+    margin-bottom: 2px;
+    font-size: 1.08rem;
+  }
+
+  .empresa {
+    margin: 0 0 4px;
+    color: var(--suave);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .area {
+    margin: 10px 0 0;
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .canais {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--borda);
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .canais li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .canais .icone {
+    flex-shrink: 0;
+    color: var(--vermelho);
+  }
+
+  .canais a {
+    color: var(--grafite);
+    text-decoration: none;
+  }
+
+  .canais a:hover {
+    color: var(--vermelho);
+    text-decoration: underline;
+  }
+
+  .cnpj {
+    color: var(--suave);
+    font-size: 13px;
+  }
+</style>
+
+<script>
+  const botoes = [...document.querySelectorAll('.mapa-uf')];
+  const select = document.querySelector('#estado-select');
+  const vazio = document.querySelector('.painel-vazio');
+  const paineis = [...document.querySelectorAll('.painel-estado')];
+
+  // State abbreviations at the center of each shape. Small coastal states get their label moved
+  // out to sea (offset in map units) with a short leader line.
+  const FORA = { RN: [34, -6], PB: [40, 4], PE: [44, 12], AL: [34, 16], SE: [30, 20], ES: [32, 6], RJ: [30, 22], DF: [0, 0] };
+  const siglas = document.querySelector('.mapa-siglas');
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const rotulos = {};
+  for (const b of botoes) {
+    const caixa = b.getBBox();
+    const cx = caixa.x + caixa.width / 2;
+    const cy = caixa.y + caixa.height / 2;
+    const [dx, dy] = FORA[b.dataset.uf] ?? [0, 0];
+    if (dx || dy) {
+      const linha = document.createElementNS(svgNs, 'line');
+      Object.entries({ x1: cx, y1: cy, x2: cx + dx * 0.75, y2: cy + dy * 0.75 }).forEach(([k, v]) => linha.setAttribute(k, v));
+      siglas.append(linha);
+    }
+    const texto = document.createElementNS(svgNs, 'text');
+    texto.setAttribute('x', cx + dx);
+    texto.setAttribute('y', cy + dy);
+    texto.textContent = b.dataset.uf;
+    if (b.dataset.uf === 'DF') texto.setAttribute('font-size', '10');
+    siglas.append(texto);
+    // Labels inside the shape turn white on the selected (red) state
+    if (!dx && !dy) rotulos[b.dataset.uf] = texto;
+  }
+
+  const mostrar = (uf, { rolar = false } = {}) => {
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.uf === uf)));
+    Object.entries(rotulos).forEach(([sigla, t]) => t.classList.toggle('ativa', sigla === uf));
+    paineis.forEach((p) => p.classList.toggle('visivel', p.dataset.painel === uf));
+    vazio.hidden = Boolean(uf);
+    select.value = uf;
+    history.replaceState(null, '', uf ? `#${uf.toLowerCase()}` : location.pathname);
+    // On narrow screens the panel is below the map, so bring it into view
+    if (rolar && uf && window.matchMedia('(max-width: 860px)').matches) {
+      document.querySelector('.painel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  botoes.forEach((b) => {
+    b.addEventListener('click', () => mostrar(b.dataset.uf, { rolar: true }));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      mostrar(b.dataset.uf, { rolar: true });
+    });
+  });
+  select.addEventListener('change', () => mostrar(select.value, { rolar: true }));
+
+  // Deep link: /representantes/#rs
+  const abrirDoEndereco = () => {
+    const uf = location.hash.slice(1).toUpperCase();
+    if (botoes.some((b) => b.dataset.uf === uf)) mostrar(uf);
+  };
+  abrirDoEndereco();
+  window.addEventListener('hashchange', abrirDoEndereco);
+</script>

@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CartaoNoticia from '../../components/CartaoNoticia.astro';
+import Icon from '../../components/Icon.astro';
+import { noticias } from '../../lib/blog.mjs';
+import { url, dataPorExtenso } from '../../lib/site.mjs';
+
+export async function getStaticPaths() {
+  const posts = await noticias();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, outros: posts.filter((p) => p.id !== post.id) } }));
+}
+
+const { post, outros } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base titulo={post.data.titulo} descricao={post.data.resumo} tipo="article">
+  <article class="secao">
+    <div class="container">
+      <header class="post-topo">
+        <nav aria-label="Você está em">
+          <ol class="trilha">
+            <li><a href={url('/')}>Início</a></li>
+            <li><a href={url('/blog/')}>Blog</a></li>
+            <li aria-current="page">{post.data.categoria}</li>
+          </ol>
+        </nav>
+        <h1>{post.data.titulo}</h1>
+        <div class="cartao-noticia-meta">
+          <span class="etiqueta">{post.data.categoria}</span>
+          <time datetime={post.data.data.toISOString().slice(0, 10)}>{dataPorExtenso(post.data.data)}</time>
+        </div>
+      </header>
+      <div class="texto-longo">
+        <Content />
+      </div>
+      <div class="texto-longo voltar">
+        <a href={url('/blog/')} class="botao botao-contorno"><Icon nome="voltar" tamanho={18} /> Voltar para as notícias</a>
+      </div>
+    </div>
+  </article>
+
+  {
+    outros.length > 0 && (
+      <section class="secao secao-cinza">
+        <div class="container">
+          <div class="titulo-linha">
+            <h2>Outras notícias</h2>
+          </div>
+          <div class="grade grade-3">
+            {outros.map((p) => <CartaoNoticia post={p} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .post-topo {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .post-topo .trilha {
+    color: var(--suave);
+  }
+
+  .post-topo h1 {
+    margin: 8px 0 18px;
+  }
+
+  .post-topo .cartao-noticia-meta {
+    margin: 0;
+  }
+
+  .voltar {
+    margin-top: 40px;
+  }
+
+  .voltar .botao:hover .icone {
+    transform: translateX(-3px);
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/site.mjs';
+---
+
+<section class="chamada">
+  <div class="container chamada-h">
+    <div>
+      <h2>Fale com a nossa equipe comercial</h2>
+      <p>Encontre o representante da sua região ou envie sua mensagem para uma de nossas unidades.</p>
+    </div>
+    <div class="chamada-botoes">
+      <a href={url('/representantes/')} class="botao">Ver representantes <Icon nome="seta" tamanho={18} /></a>
+      <a href={url('/contato/')} class="botao botao-claro">Entrar em contato</a>
+    </div>
+  </div>
+</section>

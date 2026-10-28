@@ -1,0 +1,175 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { imagem } from '../lib/imagens.mjs';
+
+// The banner texts are part of the images, so `alt` repeats them
+const SLIDES = [
+  { imagem: 'slide-1', alt: 'Vista aérea da unidade de Dois Irmãos. H Química, uma empresa do Grupo Herval: mais de 30 anos de experiência de mercado nacional e internacional.' },
+  { imagem: 'slide-2', alt: 'Vista aérea da unidade de Bezerros. H Química, uma empresa do Grupo Herval: mais de 30 anos de experiência de mercado nacional e internacional.' },
+];
+---
+
+<section class="slider" aria-roledescription="carrossel" aria-label="Destaques">
+  <div class="slider-trilho">
+    {
+      SLIDES.map((s, i) => (
+        <div class="slider-item" role="group" aria-roledescription="slide" aria-label={`${i + 1} de ${SLIDES.length}`} aria-hidden={i > 0 ? 'true' : undefined}>
+          <Picture
+            src={imagem(s.imagem)}
+            alt={s.alt}
+            formats={['avif', 'webp']}
+            widths={[768, 1280, 1920]}
+            sizes="100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+          />
+        </div>
+      ))
+    }
+  </div>
+  <button class="slider-seta slider-anterior" type="button" aria-label="Slide anterior"><Icon nome="esquerda" tamanho={28} /></button>
+  <button class="slider-seta slider-proximo" type="button" aria-label="Próximo slide"><Icon nome="direita" tamanho={28} /></button>
+  <div class="slider-pontos">
+    {SLIDES.map((_, i) => <button type="button" aria-label={`Ir para o slide ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} />)}
+  </div>
+</section>
+
+<style>
+  .slider {
+    position: relative;
+    overflow: hidden;
+    background: var(--grafite);
+  }
+
+  .slider-trilho {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .slider-item {
+    flex: 0 0 100%;
+  }
+
+  .slider-item :global(img) {
+    width: 100%;
+    aspect-ratio: 1920 / 650;
+    object-fit: cover;
+  }
+
+  .slider-seta {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.85);
+    color: var(--grafite);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.2s, color 0.2s, opacity 0.2s;
+    opacity: 0;
+  }
+
+  .slider:hover .slider-seta,
+  .slider-seta:focus-visible {
+    opacity: 1;
+  }
+
+  .slider-seta:hover {
+    background: var(--vermelho);
+    color: var(--branco);
+  }
+
+  .slider-anterior {
+    left: 24px;
+  }
+
+  .slider-proximo {
+    right: 24px;
+  }
+
+  .slider-pontos {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+  }
+
+  .slider-pontos button {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid var(--branco);
+    border-radius: 99px;
+    background: transparent;
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s;
+  }
+
+  .slider-pontos button[aria-current='true'] {
+    width: 30px;
+    background: var(--branco);
+  }
+
+  @media (max-width: 700px) {
+    .slider-seta {
+      display: none;
+    }
+
+    .slider-pontos {
+      bottom: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slider-trilho {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const slider = document.querySelector('.slider');
+  const trilho = slider.querySelector('.slider-trilho');
+  const itens = [...slider.querySelectorAll('.slider-item')];
+  const pontos = [...slider.querySelectorAll('.slider-pontos button')];
+  const automatico = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let atual = 0;
+  let timer;
+
+  const ir = (i) => {
+    atual = (i + itens.length) % itens.length;
+    trilho.style.transform = `translateX(-${atual * 100}%)`;
+    itens.forEach((el, n) => el.toggleAttribute('aria-hidden', n !== atual));
+    pontos.forEach((p, n) => p.setAttribute('aria-current', String(n === atual)));
+  };
+
+  const reiniciar = () => {
+    clearInterval(timer);
+    if (automatico) timer = setInterval(() => ir(atual + 1), 6000);
+  };
+
+  slider.querySelector('.slider-anterior').addEventListener('click', () => (ir(atual - 1), reiniciar()));
+  slider.querySelector('.slider-proximo').addEventListener('click', () => (ir(atual + 1), reiniciar()));
+  pontos.forEach((p, n) => p.addEventListener('click', () => (ir(n), reiniciar())));
+
+  // Swipe on touch screens
+  let inicioX = null;
+  slider.addEventListener('touchstart', (e) => (inicioX = e.touches[0].clientX), { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    if (inicioX === null) return;
+    const dx = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(dx) > 40) (ir(atual + (dx < 0 ? 1 : -1)), reiniciar());
+    inicioX = null;
+  });
+
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', reiniciar);
+  reiniciar();
+</script>

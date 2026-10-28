@@ -1,0 +1,535 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+import Icon from '../components/Icon.astro';
+import { UNIDADES, CONTATO } from '../config.mjs';
+import { url } from '../lib/site.mjs';
+import ESTADOS from '../data/representantes.json';
+
+const ufs = ESTADOS.map((e) => e.uf).sort();
+---
+
+<Base titulo="Contato" descricao="Fale com a H Química: unidades de Dois Irmãos (RS) e Bezerros (PE), telefones, e-mails e formulário de contato.">
+  <CabecalhoPagina
+    titulo="Contato"
+    texto="Estamos à disposição para atender você. Aqui você encontra as informações da nossa matriz e da nossa filial."
+  />
+
+  <section class="secao">
+    <div class="container contato">
+      <form class="formulario" id="formulario-contato" action={CONTATO.envio ?? undefined} method="post" data-envio={CONTATO.envio ? 'servico' : 'email'} novalidate>
+        <h2>Envie sua mensagem</h2>
+        <p class="formulario-intro">Preencha os campos abaixo e retornaremos o mais breve possível. Campos com * são obrigatórios.</p>
+
+        <fieldset class="unidade-escolha">
+          <legend>Para qual unidade? *</legend>
+          {
+            UNIDADES.map((u, i) => (
+              <label class="unidade-opcao">
+                <input type="radio" name="unidade" value={u.id} data-email={u.email} checked={i === 0} />
+                <span>
+                  <strong>{u.local}</strong>
+                  <small>{u.tipo}</small>
+                </span>
+              </label>
+            ))
+          }
+        </fieldset>
+
+        <div class="campos">
+          <label class="campo campo-inteiro">
+            <span>Nome *</span>
+            <input type="text" name="nome" autocomplete="name" required />
+          </label>
+          <label class="campo">
+            <span>E-mail *</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label class="campo">
+            <span>Telefone *</span>
+            <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required />
+          </label>
+          <label class="campo">
+            <span>Empresa</span>
+            <input type="text" name="empresa" autocomplete="organization" />
+          </label>
+          <div class="campo-grupo">
+            <label class="campo">
+              <span>Cidade *</span>
+              <input type="text" name="cidade" autocomplete="address-level2" required />
+            </label>
+            <label class="campo campo-uf">
+              <span>UF *</span>
+              <select name="estado" autocomplete="address-level1" required>
+                <option value=""></option>
+                {ufs.map((uf) => <option>{uf}</option>)}
+              </select>
+            </label>
+          </div>
+          <label class="campo campo-inteiro">
+            <span>Mensagem *</span>
+            <textarea name="mensagem" rows="6" required></textarea>
+          </label>
+          <!-- Spam trap: hidden from people, filled in by bots -->
+          <label class="campo-isca" aria-hidden="true">
+            Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="formulario-rodape">
+          <button type="submit" class="botao">Enviar mensagem <Icon nome="enviar" tamanho={18} /></button>
+          <p class="formulario-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside class="unidades">
+        {
+          UNIDADES.map((u) => (
+            <div class="unidade" data-unidade={u.id}>
+              <span class="etiqueta">{u.tipo}</span>
+              <h2>{u.nome}</h2>
+              <ul>
+                <li>
+                  <Icon nome="local" />
+                  <span>{u.endereco.map((linha) => <>{linha}<br /></>)}</span>
+                </li>
+                <li>
+                  <Icon nome="telefone" />
+                  <a href={u.telefone.link}>{u.telefone.texto}</a>
+                </li>
+                <li>
+                  <Icon nome="email" />
+                  <a href={`mailto:${u.email}`}>{u.email}</a>
+                </li>
+              </ul>
+              <div class="unidade-mapa">
+                <iframe
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(u.mapa)}&z=15&output=embed`}
+                  title={`Mapa: ${u.nome}`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                />
+              </div>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u.mapa)}`}
+                class="cartao-link unidade-rota"
+                target="_blank"
+                rel="noopener"
+              >
+                Como chegar <Icon nome="seta" tamanho={16} />
+              </a>
+            </div>
+          ))
+        }
+        <a href={url('/representantes/')} class="unidade unidade-link">
+          <Icon nome="usuario" tamanho={28} />
+          <span>
+            <strong>Procurando um representante?</strong>
+            Veja os contatos comerciais da sua região
+          </span>
+          <Icon nome="seta" />
+        </a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contato {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    align-items: start;
+    gap: clamp(32px, 4vw, 56px);
+  }
+
+  @media (max-width: 960px) {
+    .contato {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .formulario {
+    padding: clamp(24px, 4vw, 44px);
+    border-radius: var(--raio);
+    background: var(--branco);
+    box-shadow: 0 4px 30px rgb(0 0 0 / 0.07);
+    border-top: 4px solid var(--vermelho);
+  }
+
+  .formulario h2 {
+    margin-bottom: 6px;
+    font-size: 1.6rem;
+  }
+
+  .formulario-intro {
+    margin-bottom: 28px;
+    color: var(--suave);
+    font-size: 15px;
+  }
+
+  .unidade-escolha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+  }
+
+  .unidade-escolha legend {
+    margin-bottom: 8px;
+    padding: 0;
+    color: var(--grafite);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .unidade-opcao {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .unidade-opcao input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .unidade-opcao span {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 14px 46px;
+    border: 2px solid var(--borda);
+    border-radius: var(--raio);
+    line-height: 1.35;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .unidade-opcao span::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--borda);
+    border-radius: 50%;
+    background: var(--branco);
+    transform: translateY(-50%);
+    transition: border 0.15s;
+  }
+
+  .unidade-opcao strong {
+    color: var(--grafite);
+    font-size: 15px;
+  }
+
+  .unidade-opcao small {
+    color: var(--suave);
+    font-size: 13px;
+  }
+
+  .unidade-opcao:hover span {
+    border-color: #c9c9c9;
+  }
+
+  .unidade-opcao input:checked + span {
+    border-color: var(--vermelho);
+    background: var(--vermelho-claro);
+  }
+
+  .unidade-opcao input:checked + span::before {
+    border: 6px solid var(--vermelho);
+  }
+
+  .unidade-opcao input:focus-visible + span {
+    outline: 3px solid color-mix(in srgb, var(--vermelho) 55%, transparent);
+    outline-offset: 2px;
+  }
+
+  .campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+  }
+
+  @media (max-width: 600px) {
+    .campos,
+    .unidade-escolha {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .campo {
+    display: grid;
+    gap: 6px;
+  }
+
+  .campo-inteiro {
+    grid-column: 1 / -1;
+  }
+
+  .campo-grupo {
+    display: grid;
+    grid-template-columns: 1fr 92px;
+    gap: 16px;
+  }
+
+  .campo > span {
+    color: var(--grafite);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .campo input,
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--cinza-claro);
+    color: var(--texto);
+    font: 16px/1.5 var(--fonte);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+
+  .campo textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    border-color: var(--vermelho);
+    background: var(--branco);
+    box-shadow: 0 0 0 3px rgb(207 0 30 / 0.12);
+    outline: none;
+  }
+
+  .campo.invalido input,
+  .campo.invalido select,
+  .campo.invalido textarea {
+    border-color: var(--vermelho);
+    background: #fff7f8;
+  }
+
+  .campo.invalido::after {
+    content: 'Preencha este campo';
+    color: var(--vermelho);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .campo.invalido:has(input[type='email'])::after {
+    content: 'Informe um e-mail válido';
+  }
+
+  .campo-isca {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .formulario-rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .formulario-status {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .formulario-status.ok {
+    color: #157347;
+  }
+
+  .formulario-status.erro {
+    color: var(--vermelho);
+  }
+
+  .botao[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .unidades {
+    display: grid;
+    gap: 16px;
+  }
+
+  .unidade {
+    padding: 26px 28px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--branco);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .unidade.selecionada {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 1px var(--vermelho);
+  }
+
+  .unidade h2 {
+    margin: 10px 0 16px;
+    font-size: 1.2rem;
+  }
+
+  .unidade ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .unidade li {
+    display: flex;
+    gap: 12px;
+  }
+
+  .unidade li .icone {
+    flex-shrink: 0;
+    color: var(--vermelho);
+  }
+
+  .unidade a {
+    color: var(--grafite);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .unidade a:hover {
+    color: var(--vermelho);
+    text-decoration: underline;
+  }
+
+  .unidade-mapa {
+    overflow: hidden;
+    margin-top: 20px;
+    border-radius: var(--raio);
+    background: var(--cinza);
+    aspect-ratio: 4 / 3;
+  }
+
+  .unidade-mapa iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .unidade .unidade-rota {
+    margin-top: 14px;
+    color: var(--vermelho);
+    text-decoration: none;
+  }
+
+  .unidade .unidade-rota:hover .icone {
+    transform: translateX(4px);
+  }
+
+  .unidade-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 0;
+    background: var(--grafite);
+    color: var(--branco) !important;
+    font-size: 14px;
+    line-height: 1.45;
+    text-decoration: none !important;
+  }
+
+  .unidade-link strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .unidade-link span {
+    flex: 1;
+  }
+
+  .unidade-link:hover {
+    background: var(--vermelho);
+  }
+</style>
+
+<script>
+  const form = document.querySelector('#formulario-contato');
+  const status = form.querySelector('.formulario-status');
+  const botao = form.querySelector('button[type=submit]');
+  const cartoes = [...document.querySelectorAll('[data-unidade]')];
+
+  const unidadeEscolhida = () => form.querySelector('input[name=unidade]:checked');
+  const destacarUnidade = () => cartoes.forEach((c) => c.classList.toggle('selecionada', c.dataset.unidade === unidadeEscolhida().value));
+  form.addEventListener('change', (e) => e.target.name === 'unidade' && destacarUnidade());
+  destacarUnidade();
+
+  const mostrarStatus = (texto, tipo) => {
+    status.textContent = texto;
+    status.className = `formulario-status ${tipo}`;
+  };
+
+  const validar = () => {
+    let primeiroInvalido = null;
+    for (const campo of form.querySelectorAll('[required]')) {
+      const valido = campo.checkValidity() && campo.value.trim() !== '';
+      campo.closest('.campo')?.classList.toggle('invalido', !valido);
+      if (!valido && !primeiroInvalido) primeiroInvalido = campo;
+    }
+    primeiroInvalido?.focus();
+    return !primeiroInvalido;
+  };
+
+  form.addEventListener('input', (e) => {
+    const campo = e.target.closest('.campo');
+    if (campo?.classList.contains('invalido') && e.target.checkValidity() && e.target.value.trim()) campo.classList.remove('invalido');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements.site.value) return;
+    if (!validar()) return mostrarStatus('Confira os campos destacados.', 'erro');
+
+    const dados = new FormData(form);
+    dados.delete('site');
+
+    // No form service configured yet: open the visitor's e-mail app addressed to the chosen unit
+    if (form.dataset.envio === 'email') {
+      const linhas = [
+        `Nome: ${dados.get('nome')}`,
+        `E-mail: ${dados.get('email')}`,
+        `Telefone: ${dados.get('telefone')}`,
+        ...(dados.get('empresa') ? [`Empresa: ${dados.get('empresa')}`] : []),
+        `Cidade: ${dados.get('cidade')} – ${dados.get('estado')}`,
+        '',
+        dados.get('mensagem'),
+      ];
+      const assunto = `Contato pelo site – ${dados.get('nome')}`;
+      location.href = `mailto:${unidadeEscolhida().dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(linhas.join('\n'))}`;
+      return mostrarStatus('Abrimos o seu aplicativo de e-mail com a mensagem pronta para envio.', 'ok');
+    }
+
+    botao.disabled = true;
+    mostrarStatus('Enviando…', '');
+    try {
+      const resposta = await fetch(form.action, { method: 'POST', body: dados, headers: { Accept: 'application/json' } });
+      if (!resposta.ok) throw new Error(resposta.statusText);
+      form.reset();
+      destacarUnidade();
+      mostrarStatus('Mensagem enviada! Em breve entraremos em contato.', 'ok');
+    } catch {
+      mostrarStatus(`Não foi possível enviar agora. Tente novamente ou escreva para ${unidadeEscolhida().dataset.email}.`, 'erro');
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>
